@@ -1,0 +1,61 @@
+# values.yaml - DEFAULT values. Override with -f my-values.yaml or --set key=value
+# Precedence (lowest -> highest): values.yaml < -f files (in order) < --set
+
+replicaCount: 2
+
+image:
+  repository: nginx
+  tag: ""                 # empty -> falls back to .Chart.AppVersion
+  pullPolicy: IfNotPresent
+
+nameOverride: ""
+fullnameOverride: ""
+
+# -> rendered into a ConfigMap (env vars + index.html)
+config:
+  appMode: training
+  appColor: teal
+  message: "Hello from Helm!"
+
+# -> rendered into a Secret. "required" in the template fails if empty.
+secret:
+  dbPassword: "change-me"
+
+# Extra env vars - shows "range" over a map
+extraEnv: {}
+#  LOG_LEVEL: debug
+#  FEATURE_X: "true"
+
+service:
+  type: ClusterIP         # ClusterIP | NodePort
+  port: 80
+  nodePort: null          # only used when type=NodePort
+
+ingress:
+  enabled: false
+  className: nginx
+  host: web.local
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 32Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 50
+
+# post-install/post-upgrade hook Job that writes to Redis (needs redis.enabled)
+seedJob:
+  enabled: true
+
+# Values for the SUBCHART go under its name
+redis:
+  enabled: false
+  persistence:
+    size: 1Gi

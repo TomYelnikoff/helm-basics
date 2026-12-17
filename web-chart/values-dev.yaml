@@ -1,0 +1,14 @@
+# values-dev.yaml - only the DIFFERENCES from values.yaml
+replicaCount: 1
+
+config:
+  appMode: dev
+  appColor: lightyellow
+  message: "DEV environment"
+
+service:
+  type: NodePort
+  nodePort: 30081
+
+redis:
+  enabled: true

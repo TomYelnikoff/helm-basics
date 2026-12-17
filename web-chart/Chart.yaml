@@ -1,0 +1,14 @@
+# Chart.yaml - the chart's "ID card"
+apiVersion: v2                # v2 = Helm 3/4 chart format
+name: web-chart
+description: Training chart - nginx web app with optional Redis
+type: application             # "library" charts only hold helpers
+version: 0.1.0                # CHART version (bump when templates change)
+appVersion: "1.27"            # APP version (used as the default image tag)
+
+# Subcharts this chart depends on (see step 7)
+dependencies:
+  - name: redis
+    version: 0.1.0
+    repository: "file://../redis"   # local chart; could be https:// or oci://
+    condition: redis.enabled        # only installed if redis.enabled=true

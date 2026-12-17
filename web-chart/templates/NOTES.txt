@@ -1,0 +1,19 @@
+Installed {{ .Chart.Name }}-{{ .Chart.Version }} as release "{{ .Release.Name }}" (revision {{ .Release.Revision }}) in namespace "{{ .Release.Namespace }}".
+
+Open the app:
+{{- if .Values.ingress.enabled }}
+  Linux:      curl --resolve "{{ .Values.ingress.host }}:80:$(minikube ip)" http://{{ .Values.ingress.host }}
+  Mac/Win:    minikube tunnel   (then) curl --resolve "{{ .Values.ingress.host }}:80:127.0.0.1" http://{{ .Values.ingress.host }}
+{{- else if eq .Values.service.type "NodePort" }}
+  minikube service {{ include "web-chart.fullname" . }} -n {{ .Release.Namespace }} --url
+{{- else }}
+  kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "web-chart.fullname" . }} 8080:{{ .Values.service.port }}
+  then open http://localhost:8080
+{{- end }}
+{{- if .Values.redis.enabled }}
+
+Redis is enabled at {{ .Release.Name }}-redis:6379
+  kubectl exec -n {{ .Release.Namespace }} {{ .Release.Name }}-redis-0 -- redis-cli GET deploy_count
+{{- end }}
+
+Run the chart tests:  helm test {{ .Release.Name }} -n {{ .Release.Namespace }}

@@ -1,0 +1,8 @@
+# Subchart defaults. The parent overrides these under its "redis:" key.
+image:
+  repository: redis
+  tag: 7-alpine
+
+persistence:
+  enabled: true
+  size: 1Gi

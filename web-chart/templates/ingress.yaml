@@ -1,0 +1,22 @@
+{{- /* The whole file renders only when ingress.enabled=true */}}
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "web-chart.fullname" . }}
+  labels:
+    {{- include "web-chart.labels" . | nindent 4 }}
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  rules:
+    - host: {{ .Values.ingress.host | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "web-chart.fullname" . }}
+                port:
+                  number: {{ .Values.service.port }}
+{{- end }}

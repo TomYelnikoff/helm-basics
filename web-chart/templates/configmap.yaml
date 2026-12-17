@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "web-chart.fullname" . }}
+  labels:
+    {{- include "web-chart.labels" . | nindent 4 }}
+data:
+  APP_MODE: {{ .Values.config.appMode | quote }}
+  APP_COLOR: {{ .Values.config.appColor | quote }}
+  index.html: |
+    <html>
+      <body style="font-family:sans-serif; background:{{ .Values.config.appColor }}">
+        <h1>{{ .Values.config.message }}</h1>
+        <p>Release: {{ .Release.Name }} | Namespace: {{ .Release.Namespace }} | Chart: {{ .Chart.Name }}-{{ .Chart.Version }}</p>
+      </body>
+    </html>

@@ -1,0 +1,7 @@
+# A tiny local chart used as a SUBCHART (dependency) of web-chart
+apiVersion: v2
+name: redis
+description: Minimal Redis StatefulSet for training
+type: application
+version: 0.1.0
+appVersion: "7"

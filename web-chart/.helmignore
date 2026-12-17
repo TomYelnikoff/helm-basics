@@ -1,0 +1,6 @@
+# Files Helm skips when packaging (like .gitignore)
+.git/
+.DS_Store
+*.swp
+*.bak
+*.tmp

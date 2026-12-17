@@ -1,0 +1,30 @@
+{{- /*
+HOOK: a Job Helm runs AFTER install/upgrade (not part of the normal release).
+Only when Redis is enabled.
+*/}}
+{{- if and .Values.redis.enabled .Values.seedJob.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "web-chart.fullname" . }}-seed
+  labels:
+    {{- include "web-chart.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-weight": "0"
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  backoffLimit: 5
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: seed
+          image: redis:7-alpine
+          command: ["sh", "-c"]
+          args:
+            - |
+              until redis-cli -h {{ .Release.Name }}-redis PING; do echo "waiting for redis"; sleep 2; done
+              redis-cli -h {{ .Release.Name }}-redis SET deployed_revision {{ .Release.Revision }}
+              redis-cli -h {{ .Release.Name }}-redis INCR deploy_count
+{{- end }}

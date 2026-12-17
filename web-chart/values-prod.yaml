@@ -1,0 +1,32 @@
+# values-prod.yaml - only the DIFFERENCES from values.yaml
+config:
+  appMode: prod
+  appColor: lightgreen
+  message: "PRODUCTION"
+
+# Empty on purpose: install FAILS unless you pass
+#   --set secret.dbPassword=...   (never commit real secrets)
+secret:
+  dbPassword: ""
+
+ingress:
+  enabled: true
+  host: web.local
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi
+
+redis:
+  enabled: true
+  persistence:
+    size: 2Gi          # overriding a SUBCHART value from the parent
